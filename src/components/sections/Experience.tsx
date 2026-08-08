@@ -7,7 +7,7 @@ const experiences = [
         company: "Jom Local",
         type: "Founder",
         duration: "Apr 2026 – Present",
-        logo: "/jomlocal.png",
+        logo: "/jomlocal-logo.png",
         description:
             "We built Jom Local to change that. Powered by community contributions and AI, the app surfaces authentic experiences that no tourist brochure would show you — from dawn mangrove paddles to secret laksa stalls that only open on Friday mornings. Starting in Perlis, growing with Malaysia. Every listing is vetted, every recommendation is real, and every journey is worth taking.",
         tech: ["AI-Powered Discovery", "Community Contributions", "Mobile App", "Travel Tech", "Perlis", "Malaysia"],
