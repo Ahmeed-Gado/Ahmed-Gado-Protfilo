@@ -40,7 +40,7 @@ export function Hero() {
                             Full-Stack Developer · Product Builder · Co-Founder
                         </p>
                         <p className="text-blue-400 italic text-base mt-1">
-                            Building real products — web, mobile, IoT — with modern AI-assisted engineering.
+                            Building complete software across web, mobile, and IoT with AI-assisted engineering.
                         </p>
                     </motion.div>
 
@@ -50,7 +50,7 @@ export function Hero() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="text-gray-400 leading-relaxed max-w-lg"
                     >
-                        I build full-stack web apps, mobile platforms, IoT systems, and automation tools — and I co-found the products I ship. I use AI-assisted development workflows, including Claude Code, to move from idea to working product faster without cutting corners on architecture.
+                        I develop full-stack applications, mobile platforms, IoT systems, and AI-powered tools. I use modern AI-assisted workflows, including Claude Code, as part of my day-to-day engineering process to build and ship software more effectively.
                     </motion.p>
 
                     {/* Location Badge */}

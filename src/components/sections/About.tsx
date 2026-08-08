@@ -2,10 +2,10 @@ import { Section } from "../ui/Section";
 import Image from "next/image";
 
 const skills = [
-    { icon: <Image src="/icon_fullstack.png" alt="Full-Stack Development" width={56} height={56} className="rounded-xl" />, title: "Full-Stack Development", desc: "Next.js, FastAPI, TypeScript, Python — from UI to database" },
-    { icon: <Image src="/icon_prototyping.png" alt="Product & Startup" width={56} height={56} className="rounded-xl" />, title: "Product & Startup", desc: "Co-founded JomLocal, CTO at Battut — idea to shipped product" },
-    { icon: <Image src="/icon_ai_bot.png" alt="AI-Assisted Development" width={56} height={56} className="rounded-xl" />, title: "AI-Assisted Development", desc: "Claude Code, LLM workflows, n8n automation, computer vision" },
-    { icon: <Image src="/icon_iot.png" alt="IoT & Embedded" width={56} height={56} className="rounded-xl" />, title: "IoT & Embedded Systems", desc: "ESP32, Arduino, Firebase RTDB, sensor networks, MQTT" },
+    { icon: <Image src="/icon_fullstack.png" alt="Full-Stack Development" width={56} height={56} className="rounded-xl" />, title: "Full-Stack Development", desc: "Next.js, FastAPI, TypeScript, Python, Firebase, REST APIs" },
+    { icon: <Image src="/icon_prototyping.png" alt="Product Building" width={56} height={56} className="rounded-xl" />, title: "Product Building", desc: "End-to-end ownership, from architecture to deployment" },
+    { icon: <Image src="/icon_ai_bot.png" alt="AI-Assisted Engineering" width={56} height={56} className="rounded-xl" />, title: "AI-Assisted Engineering", desc: "Claude Code, LLM workflows, n8n, computer vision" },
+    { icon: <Image src="/icon_iot.png" alt="IoT and Embedded Systems" width={56} height={56} className="rounded-xl" />, title: "IoT and Embedded Systems", desc: "ESP32, Arduino, sensors, MQTT, real-time dashboards" },
 ];
 
 export function About() {
@@ -37,13 +37,13 @@ export function About() {
 
                     <div className="space-y-4 text-lg text-gray-400 leading-relaxed font-light">
                         <p>
-                            I&apos;m a full-stack developer and product builder. I&apos;ve shipped live web apps, mobile platforms, IoT systems, and AI-powered tools — and I currently Co-Found <strong className="text-gray-200 font-medium">JomLocal</strong> and serve as CTO at <strong className="text-gray-200 font-medium">Battut</strong>.
+                            I&apos;m a full-stack developer who builds complete, working software across web, mobile, IoT, and AI. I work primarily with Next.js, FastAPI, TypeScript, Python, and Firebase, and I have hands-on experience with embedded systems like ESP32 and Arduino from real IoT projects.
                         </p>
                         <p>
-                            My stack runs from Next.js and FastAPI on the web to ESP32 firmware on hardware. What ties it together is how I build: I use <strong className="text-gray-200 font-medium">AI-assisted development tools — including Claude Code and LLM workflows</strong> — to move faster, debug smarter, and prototype ideas that would otherwise take weeks in a matter of days.
+                            Beyond writing code, I take on product and technical leadership. I co-founded <strong className="text-gray-200 font-medium">JomLocal</strong>, an AI-powered travel app for Malaysia, and I serve as CTO at <strong className="text-gray-200 font-medium">Battut</strong>, an ethical social media platform.
                         </p>
                         <p>
-                            I&apos;m drawn to projects that need to actually work in the real world — not just run in a browser tab.
+                            AI-assisted development is a core part of how I work today. I use tools like <strong className="text-gray-200 font-medium">Claude Code and LLM-based workflows</strong> to research, prototype, debug, and iterate more effectively, while still focusing on clean architecture and maintainable code.
                         </p>
                     </div>
 
