@@ -3,10 +3,30 @@ import Image from "next/image";
 
 const experiences = [
     {
+        role: "Co-Founder",
+        company: "Jom Local",
+        type: "Founder",
+        duration: "Apr 2026 – Present",
+        logo: "/jomlocal.png",
+        description:
+            "We built Jom Local to change that. Powered by community contributions and AI, the app surfaces authentic experiences that no tourist brochure would show you — from dawn mangrove paddles to secret laksa stalls that only open on Friday mornings. Starting in Perlis, growing with Malaysia. Every listing is vetted, every recommendation is real, and every journey is worth taking.",
+        tech: ["AI-Powered Discovery", "Community Contributions", "Mobile App", "Travel Tech", "Perlis", "Malaysia"],
+    },
+    {
+        role: "Chief Technology Officer (CTO)",
+        company: "Battut",
+        type: "Co-Founder",
+        duration: "2026 – Present",
+        logo: "/battut.png",
+        description:
+            "Leading the technical vision and architecture of Battut, an ethical social media platform built on Shariah-compliant principles. Overseeing end-to-end technology decisions — from system design and infrastructure to product engineering — to deliver a trustworthy, values-driven digital community.",
+        tech: ["System Architecture", "Ethical Tech", "Social Media", "Platform Engineering", "Shariah-Compliant", "Leadership"],
+    },
+    {
         role: "Software Developer Intern",
         company: "Ace Star Tech System Integration",
         type: "Internship",
-        duration: "Mar 2026 – Sep 2026 (Ongoing)",
+        duration: "Mar 2026 – Aug 2026",
         logo: "/acestartech.webp",
         description:
             "Actively involved in Full Stack Development, IoT project implementation, and system integration workflows. Gaining hands-on experience bridging hardware and software solutions in a professional engineering environment, applying and expanding academic knowledge in Internet of Things from UniSIRAJ into real-world industry applications.",

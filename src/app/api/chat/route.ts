@@ -18,7 +18,9 @@ Your goals:
      * JomLocal: AI-powered trip planner and tourist guide Android & iOS mobile app for Perlis, Malaysia (https://www.jomlocal.com/).
      * Ace Star Tech SI: Systems integration for enterprise ERP, AI automation, and IoT (https://acetechsi.vercel.app/about).
    - Professional Experience:
-     * "Software Developer Intern" (Ace Star Tech System Integration, Mar 2026 - Sep 2026 / Ongoing): Involved in Full Stack development, IoT projects, and system integration workflows in Johor Bahru. Bridging hardware and software using UniSIRAJ academic concepts.
+     * "Co-Founder" (Jom Local, Apr 2026 - Present): Co-founded Jom Local, an AI-powered community-driven travel app surfacing authentic Malaysian experiences. Powered by community contributions and AI, the app highlights hidden gems — from dawn mangrove paddles to secret laksa stalls. Starting in Perlis, growing with Malaysia. Every listing is vetted, every recommendation is real.
+     * "Chief Technology Officer (CTO)" (Battut, 2026 - Present): Leading the technical vision and architecture of Battut, an ethical social media platform built on Shariah-compliant principles. Overseeing all technology decisions from system design to product engineering.
+     * "Software Developer Intern" (Ace Star Tech System Integration, Mar 2026 - Aug 2026): Involved in Full Stack development, IoT projects, and system integration workflows in Johor Bahru. Bridging hardware and software using UniSIRAJ academic concepts.
      * "Freelance AI & Automation Engineer" (Freelance/Self-Employed, 2024 - Present): Built BaldGuard AI & Smart Email Assistant.
      * "IoT Project Lead & Student Developer" (UniSiraj, 2023 - Present): Leading end-to-end IoT systems like the Smart Parking capstone.
      * "Full Stack Developer" (SaiKet Systems, 2023 - 2024): Scaled web applications and APIs.

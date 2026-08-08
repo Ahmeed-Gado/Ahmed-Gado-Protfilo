@@ -24,7 +24,7 @@ export function Hero() {
                         className="flex items-center gap-2"
                     >
                         <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                        <span className="text-blue-400 text-sm font-medium tracking-widest uppercase">AI • IoT • Full-Stack Engineer</span>
+                        <span className="text-blue-400 text-sm font-medium tracking-widest uppercase">Full-Stack · Product · AI-Assisted Dev</span>
                     </motion.div>
 
                     <motion.div
@@ -37,10 +37,10 @@ export function Hero() {
                             <span className="text-blue-400">Gado</span>
                         </h1>
                         <p className="text-xl font-semibold text-gray-200 mt-3">
-                            AI Engineer • IoT Developer • Full-Stack Software Engineer
+                            Full-Stack Developer · Product Builder · Co-Founder
                         </p>
                         <p className="text-blue-400 italic text-base mt-1">
-                            Building intelligent software, connected systems, and AI-powered products.
+                            Building real products — web, mobile, IoT — with modern AI-assisted engineering.
                         </p>
                     </motion.div>
 
@@ -50,7 +50,7 @@ export function Hero() {
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="text-gray-400 leading-relaxed max-w-lg"
                     >
-                        I design and build scalable software that combines AI, cloud technologies, and IoT to solve real-world problems. From rapid MVPs to production-ready applications, I focus on clean architecture, automation, and delivering products that create measurable impact.
+                        I build full-stack web apps, mobile platforms, IoT systems, and automation tools — and I co-found the products I ship. I use AI-assisted development workflows, including Claude Code, to move from idea to working product faster without cutting corners on architecture.
                     </motion.p>
 
                     {/* Location Badge */}
@@ -134,7 +134,7 @@ export function Hero() {
                             <div className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-blue-500/10">
                                 <Image
                                     src="/personal pic.png"
-                                    alt="Ahmeed Gado — AI, IoT & Full-Stack Engineer"
+                                    alt="Ahmeed Gado — Full-Stack Developer & Product Builder"
                                     fill
                                     className="object-cover"
                                     priority
@@ -161,7 +161,7 @@ export function Hero() {
                                 transition={{ delay: 1 }}
                                 className="absolute -top-4 -right-4 px-4 py-2 rounded-xl bg-blue-500/10 border border-blue-500/30 shadow-xl"
                             >
-                                <span className="text-sm text-blue-300 font-medium">IoT · AI · Full-Stack</span>
+                                <span className="text-sm text-blue-300 font-medium">Full-Stack · IoT · Founder</span>
                             </motion.div>
                         </motion.div>
                     </motion.div>
