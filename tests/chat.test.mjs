@@ -33,5 +33,5 @@ test("rate limiter blocks past the limit, per key, and recovers", () => {
 
 test("system prompt carries the resume facts", () => {
   const prompt = buildSystemPrompt();
-  for (const fact of ["ACENOVA", "Rafeq CRM", "Dean's List", "gado21774@gmail.com", "Mar 2026"]) assert.ok(prompt.includes(fact), fact);
+  for (const fact of ["ACENOVA", "rafeq-edu.com", "MADA ERP", "Dean's List", "gado21774@gmail.com", "Mar 2026"]) assert.ok(prompt.includes(fact), fact);
 });

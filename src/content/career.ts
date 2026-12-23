@@ -38,7 +38,7 @@ export const roles: Role[] = [
     period: "2025 – Present",
     place: "Remote, team of four",
     current: true,
-    points: ["Run a consultancy guiding Arab students to universities in Malaysia and China, and build its internal systems, including Rafeq CRM."],
+    points: ["Run a consultancy guiding Arab students to universities in Malaysia and China, and build its website and internal CRM."],
   },
   {
     title: "Co-Founder",

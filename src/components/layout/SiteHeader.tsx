@@ -17,10 +17,10 @@ const links = [
 function useInsideHero() {
   const [inside, setInside] = useState(true);
   useEffect(() => {
-    const intro = document.getElementById("intro");
-    if (!intro) return;
-    const observer = new IntersectionObserver(([entry]) => setInside(entry.boundingClientRect.top > window.innerHeight * 0.5), { rootMargin: "0px 0px -50% 0px" });
-    observer.observe(intro);
+    const hero = document.getElementById("top");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setInside(entry.isIntersecting), { rootMargin: "0px 0px -50% 0px" });
+    observer.observe(hero);
     return () => observer.disconnect();
   }, []);
   return inside;

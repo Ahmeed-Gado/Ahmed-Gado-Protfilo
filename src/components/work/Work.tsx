@@ -4,14 +4,15 @@ import { ProjectArtwork } from "./ProjectArtwork";
 import { ProjectDialog } from "./ProjectDialog";
 import { ProjectLinkButton } from "./ProjectLinkButton";
 
-/** Editorial placement per slot: one wide opener, then offset pairs, then a wide closer. */
+/** Editorial placement per slot: one wide opener, then offset pairs. */
 const slots = [
   { className: "md:col-span-12", sizes: "(min-width: 1536px) 1400px, 94vw" },
   { className: "md:col-span-5", sizes: "(min-width: 768px) 40vw, 94vw" },
   { className: "md:col-span-7 md:mt-40", sizes: "(min-width: 768px) 55vw, 94vw" },
   { className: "md:col-span-7", sizes: "(min-width: 768px) 55vw, 94vw" },
   { className: "md:col-span-5 md:mt-40", sizes: "(min-width: 768px) 40vw, 94vw" },
-  { className: "md:col-span-10 md:col-start-3", sizes: "(min-width: 768px) 78vw, 94vw" },
+  { className: "md:col-span-5", sizes: "(min-width: 768px) 40vw, 94vw" },
+  { className: "md:col-span-7 md:mt-40", sizes: "(min-width: 768px) 55vw, 94vw" },
 ];
 
 function FeaturedProject({ project, index }: { project: Project; index: number }) {

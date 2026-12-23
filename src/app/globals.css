@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Matches the point where the hero switches to its portrait frames. */
+@custom-variant tall (@media (max-aspect-ratio: 4/5));
+
 @theme {
   --color-paper: #ffffff;
   --color-ink: #111111;

@@ -4,7 +4,10 @@ export const SEQUENCES = {
   mobile: { count: 72, width: 720 },
 } as const;
 
-export const frameUrl = (name: keyof typeof SEQUENCES, index: number) => `/hero/${name}/${String(index).padStart(3, "0")}.webp`;
+/** Browsers keep frames for a week, so raise this whenever they are rendered again. */
+const FRAMES_VERSION = 2;
+
+export const frameUrl = (name: keyof typeof SEQUENCES, index: number) => `/hero/${name}/${String(index).padStart(3, "0")}.webp?v=${FRAMES_VERSION}`;
 
 /** Coarse to fine: every 16th frame first, then the gaps, so a slow connection still gets the whole move early. */
 export function loadOrder(count: number): number[] {

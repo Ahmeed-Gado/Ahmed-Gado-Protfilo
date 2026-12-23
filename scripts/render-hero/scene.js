@@ -23,10 +23,9 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
 scene.environmentIntensity = 0.62;
 
-const RED = "#E50914";
 const metal = (color, roughness) => new THREE.MeshStandardMaterial({ color, metalness: 0.85, roughness });
-const silver = new THREE.MeshStandardMaterial({ color: "#d3d5d9", metalness: 0.55, roughness: 0.34 });
-const silverDark = metal("#aeb1b6", 0.42);
+const shell = new THREE.MeshStandardMaterial({ color: "#d20a14", metalness: 0.35, roughness: 0.38 });
+const shellDark = metal("#8f0a11", 0.42);
 const black = new THREE.MeshStandardMaterial({ color: "#08080a", roughness: 0.6 });
 const keyMat = new THREE.MeshStandardMaterial({ color: "#101113", roughness: 0.7 });
 
@@ -57,13 +56,13 @@ function slab(w, d, h, radius, bevel = 0.018) {
 const W = 3.12, D = 2.21, BASE_H = 0.11, LID_H = 0.045;
 const laptop = new THREE.Group();
 scene.add(laptop);
-add(laptop, slab(W, D, BASE_H, 0.13), silver, 0, 0.02, 0);
+add(laptop, slab(W, D, BASE_H, 0.13), shell, 0, 0.02, 0);
 for (const [x, z] of [[-1.3, -0.9], [1.3, -0.9], [-1.3, 0.9], [1.3, 0.9]]) add(laptop, new THREE.CylinderGeometry(0.08, 0.08, 0.03, 24), black, x, 0.01, z);
 
 const deckY = 0.02 + BASE_H;
 add(laptop, slab(2.76, 1.12, 0.012, 0.05, 0.004), black, 0, deckY - 0.008, -0.33, { cast: false });
-add(laptop, slab(1.3, 0.78, 0.008, 0.05, 0.003), silverDark, 0, deckY - 0.004, 0.65, { cast: false });
-add(laptop, slab(1.285, 0.765, 0.01, 0.045, 0.003), metal("#d2d4d8", 0.3), 0, deckY - 0.004, 0.65, { cast: false });
+add(laptop, slab(1.3, 0.78, 0.008, 0.05, 0.003), shellDark, 0, deckY - 0.004, 0.65, { cast: false });
+add(laptop, slab(1.285, 0.765, 0.01, 0.045, 0.003), new THREE.MeshStandardMaterial({ color: "#c20b14", metalness: 0.3, roughness: 0.32 }), 0, deckY - 0.004, 0.65, { cast: false });
 
 const ROWS = [
   { h: 0.12, keys: [["esc", 1.5], ..."F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12".split(" ").map((k) => [k, 1]), ["", 1]] },
@@ -112,7 +111,7 @@ const lid = new THREE.Group();
 lid.position.set(0, deckY + 0.005, -D / 2 + 0.05);
 lid.rotation.x = Math.PI / 2 - THREE.MathUtils.degToRad(18);
 laptop.add(lid);
-add(lid, slab(W, D - 0.06, LID_H, 0.13, 0.014), silver, 0, -LID_H, -(D - 0.06) / 2);
+add(lid, slab(W, D - 0.06, LID_H, 0.13, 0.014), shell, 0, -LID_H, -(D - 0.06) / 2);
 const bezelW = W - 0.05, bezelD = D - 0.11;
 add(lid, slab(bezelW, bezelD, 0.006, 0.11, 0.002), black, 0, -0.002, -(D - 0.06) / 2, { cast: false });
 add(laptop, new THREE.CylinderGeometry(0.045, 0.045, 2.5, 32).rotateZ(Math.PI / 2), black, 0, deckY + 0.005, -D / 2 + 0.045);
@@ -121,9 +120,9 @@ add(laptop, new THREE.CylinderGeometry(0.045, 0.045, 2.5, 32).rotateZ(Math.PI / 
 {
   const c = document.createElement("canvas"); c.width = 512; c.height = 256;
   const g = c.getContext("2d");
-  g.font = "italic 190px Georgia"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#8d9095";
+  g.font = "italic 190px Georgia"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff";
   g.fillText("ag", 236, 118);
-  g.fillStyle = RED; g.beginPath(); g.arc(350, 170, 15, 0, 7); g.fill();
+  g.beginPath(); g.arc(350, 170, 15, 0, 7); g.fill();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
   const m = add(lid, new THREE.PlaneGeometry(0.72, 0.36), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, metalness: 0.2 }), 0, -LID_H - 0.002, -(D - 0.06) / 2, { cast: false });
   m.geometry.rotateZ(Math.PI);
@@ -182,7 +181,21 @@ function drawScreen(typed, whiteout) {
 
 /* ---------- desk props ---------- */
 const desk = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ color: "#20242c", opacity: 0.62 }));
-desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; scene.add(desk);
+desk.rotation.x = -Math.PI / 2; desk.receiveShadow = true; desk.renderOrder = 2; scene.add(desk);
+/* white table top: hides everything of the person below its far edge */
+const DESK_EDGE = 2.1;
+const top = new THREE.Mesh(new THREE.PlaneGeometry(40, 20), new THREE.MeshBasicMaterial({ color: "#ffffff" }));
+top.rotation.x = -Math.PI / 2; top.position.set(0, -0.004, DESK_EDGE - 10); scene.add(top);
+
+/* ---------- the person: the profile portrait as a cutout, sitting at the desk ---------- */
+const portrait = await new THREE.TextureLoader().loadAsync("/person.png");
+portrait.colorSpace = THREE.SRGBColorSpace; portrait.anisotropy = 16;
+const PERSON_H = 6.1;
+const person = new THREE.Mesh(
+  new THREE.PlaneGeometry(PERSON_H * portrait.image.width / portrait.image.height, PERSON_H),
+  new THREE.MeshBasicMaterial({ map: portrait, transparent: true, depthWrite: false }));
+person.position.set(0, PERSON_H / 2 - 0.22, DESK_EDGE + 0.4); person.rotation.y = Math.PI; person.renderOrder = 1;
+scene.add(person);
 const props = new THREE.Group(); scene.add(props);
 {
   const ceramic = new THREE.MeshStandardMaterial({ color: "#f6f6f4", roughness: 0.35 });
@@ -206,8 +219,8 @@ function shadowLight(intensity, size) {
 }
 const key = shadowLight(1.5, 5.5);
 const dome = shadowLight(0.9, 5.5);
-/* unshadowed fill on the back of the lid so the opening frame reads as light silver */
-const fill = new THREE.DirectionalLight("#fff", 0.9);
+/* unshadowed fill on the back of the lid so the opening frame reads as a clear red */
+const fill = new THREE.DirectionalLight("#fff", 1.7);
 fill.position.set(-2, 3, -9);
 scene.add(fill);
 
@@ -223,12 +236,12 @@ const ramp = (t, a, b) => ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
 const lerp = THREE.MathUtils.lerp;
 
 function placeCamera(t) {
-  /* orbit: azimuth 200deg (behind the lid) round to 20deg (over the right shoulder), then square on to the screen */
-  const orbit = ramp(t, 0, 0.66), push = ramp(t, 0.56, 1);
-  const azimuth = THREE.MathUtils.degToRad(lerp(204, 24, orbit));
-  const elevation = THREE.MathUtils.degToRad(lerp(13, 33, Math.sin(orbit * Math.PI * 0.62) / Math.sin(Math.PI * 0.62)));
-  const radius = PORTRAIT ? lerp(15.6, 13.6, orbit) : lerp(8.3, 7.4, orbit);
-  const target = new THREE.Vector3(0, lerp(0.85, 0.7, orbit), 0);
+  /* face to face across the desk, in towards the laptop, round to 24deg (over the right shoulder), then square on to the screen */
+  const orbit = ramp(t, 0.05, 0.66), approach = ramp(t, 0, 0.26), push = ramp(t, 0.56, 1);
+  const azimuth = THREE.MathUtils.degToRad(lerp(180, 24, orbit));
+  const elevation = THREE.MathUtils.degToRad(lerp(lerp(3.5, 13, approach), 33, Math.sin(orbit * Math.PI * 0.62) / Math.sin(Math.PI * 0.62)));
+  const radius = PORTRAIT ? lerp(19, 13.6, approach) : lerp(11.7, 7.4, approach);
+  const target = new THREE.Vector3(0, lerp(PORTRAIT ? 2.6 : 2.8, 0.7, approach), 0);
   const pos = new THREE.Vector3(Math.sin(azimuth) * Math.cos(elevation), Math.sin(elevation), Math.cos(azimuth) * Math.cos(elevation)).multiplyScalar(radius).add(target);
   const vFov = THREE.MathUtils.degToRad(camera.fov);
   /* final distance: the screen overfills the frame in both directions */
@@ -237,9 +250,10 @@ function placeCamera(t) {
   const travel = push * push * 0.35 + push * 0.65;
   camera.position.copy(pos).lerp(endPos, travel);
   camera.lookAt(target.clone().lerp(screenCentre, ramp(t, 0.5, 0.82)));
-  /* laptop sits low and to one side while the name is on screen, centred once the type has faded */
-  const aside = 1 - ramp(t, 0.12, 0.5);
-  return PORTRAIT ? { x: 0, y: -0.19 * aside } : { x: 0.26 * aside, y: -0.06 * aside };
+  person.material.opacity = 1 - ramp(t, 0.09, 0.175);
+  person.visible = person.material.opacity > 0;
+  /* on phones the name fills the top half, so the person starts lower down */
+  return PORTRAIT ? { x: 0, y: -0.2 * (1 - approach) } : { x: 0, y: 0 };
 }
 
 /* ---------- float accumulation ---------- */

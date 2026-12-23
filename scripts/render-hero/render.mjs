@@ -9,6 +9,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
+import { cutout } from "./cutout.mjs";
 
 const SETS = {
   desktop: { width: 1600, height: 900, frames: 110, quality: 74 },
@@ -24,9 +25,11 @@ const puppeteer = require("puppeteer-core");
 const chrome = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
 const html = `<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script><script type="module" src="/scene.js"></script>`;
+const person = await cutout();
 const server = createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
   if (pathname === "/") return res.setHeader("content-type", "text/html").end(html);
+  if (pathname === "/person.png") return res.setHeader("content-type", "image/png").end(person);
   const file = pathname === "/scene.js" ? path.join(root, "scripts/render-hero/scene.js") : path.join(root, "node_modules", path.normalize(pathname));
   try { res.setHeader("content-type", "text/javascript").end(await readFile(file)); }
   catch { res.writeHead(404).end(); }

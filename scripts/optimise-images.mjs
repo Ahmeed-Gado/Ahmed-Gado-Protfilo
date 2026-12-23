@@ -7,6 +7,8 @@ if (!captures) throw new Error("Usage: node scripts/optimise-images.mjs <folder 
 
 const WORK = [
   ["jomlocal", `${captures}/jomlocal.png`],
+  ["rafeq", `${captures}/rafeq.png`],
+  ["mada-erp", `${captures}/mada-erp.png`],
   ["ace-star-tech", `${captures}/acetechsi.png`],
   ["acestartech-academy", `${captures}/academy.png`],
   ["saham", `${captures}/saham.png`],
