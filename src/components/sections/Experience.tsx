@@ -1,125 +1,86 @@
-import { Section } from "../ui/Section";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { certificates, education, roles } from "@/content/career";
+import { profile } from "@/content/profile";
 
-const experiences = [
-    {
-        role: "Co-Founder",
-        company: "Jom Local",
-        type: "Founder",
-        duration: "Apr 2026 – Present",
-        logo: "/jomlocal-logo.png",
-        description:
-            "We built Jom Local to change that. Powered by community contributions and AI, the app surfaces authentic experiences that no tourist brochure would show you — from dawn mangrove paddles to secret laksa stalls that only open on Friday mornings. Starting in Perlis, growing with Malaysia. Every listing is vetted, every recommendation is real, and every journey is worth taking.",
-        tech: ["AI-Powered Discovery", "Community Contributions", "Mobile App", "Travel Tech", "Perlis", "Malaysia"],
-    },
-    {
-        role: "Chief Technology Officer (CTO)",
-        company: "Battut",
-        type: "Co-Founder",
-        duration: "2026 – Present",
-        logo: "/battut.png",
-        description:
-            "Leading the technical vision and architecture of Battut, an ethical social media platform built on Shariah-compliant principles. Overseeing end-to-end technology decisions — from system design and infrastructure to product engineering — to deliver a trustworthy, values-driven digital community.",
-        tech: ["System Architecture", "Ethical Tech", "Social Media", "Platform Engineering", "Shariah-Compliant", "Leadership"],
-    },
-    {
-        role: "Software Developer Intern",
-        company: "Ace Star Tech System Integration",
-        type: "Internship",
-        duration: "Mar 2026 – Aug 2026",
-        logo: "/acestartech.webp",
-        description:
-            "Actively involved in Full Stack Development, IoT project implementation, and system integration workflows. Gaining hands-on experience bridging hardware and software solutions in a professional engineering environment, applying and expanding academic knowledge in Internet of Things from UniSIRAJ into real-world industry applications.",
-        tech: ["Full Stack Development", "IoT Implementation", "System Integration", "Hardware-Software Bridging"],
-    },
-    {
-        role: "Freelance AI & Automation Engineer",
-        company: "Self-Employed / Freelance",
-        type: "Freelance",
-        duration: "2024 - Present",
-        logo: "/icon_ai_bot.png",
-        description:
-            "Design and deploy custom AI automation systems, advanced backend integrations, and LLM workflows. Developed BaldGuard AI (Next.js/FastAPI computer vision web app) and the Smart Email Assistant (an automated intelligence pipeline using LLM agents, n8n, and Telegram Bot API) to deliver production-ready software solutions.",
-        tech: ["Next.js", "FastAPI", "Computer Vision", "LLM Workflows", "n8n", "Telegram API", "Firebase"],
-    },
-    {
-        role: "IoT Project Lead & Student Developer",
-        company: "UniSiraj ( Tuanku Syed Sirajuddin International Islamic University )",
-        type: "Academic",
-        duration: "2023 - Present",
-        logo: "/unisiraj.jfif",
-        description:
-            "Lead developer for multiple high-impact end-to-end IoT systems. Built a Smart Parking System capstone with real-time spot detection, cloud dashboards, and mobile access using ESP32 and Firebase. Programmed distributed sensor networks for environmental monitoring using custom firmware, hardware timers, and REST API integration.",
-        tech: ["ESP32", "Arduino", "Embedded C", "Firebase RTDB", "Sensors & Actuators", "Hardware Timers"],
-    },
-    {
-        role: "Full Stack Developer",
-        company: "SaiKet Systems",
-        type: "Experience",
-        duration: "2023 - 2024",
-        logo: "/SaiKet Systems.jfif",
-        description:
-            "Developed and maintained full-stack web applications, contributing to both frontend and backend systems. Worked with modern web technologies (React, Next.js, Node.js) to build scalable, production-ready solutions.",
-        tech: ["Full-Stack Development", "Next.js", "APIs", "Frontend", "Backend", "Git"],
-    },
-];
+function Timeline() {
+  return (
+    <ol className="relative mt-16 md:mt-24">
+      <span data-draw aria-hidden="true" className="absolute bottom-0 left-0 top-2 w-0.5 bg-red md:left-1/4" />
+      {roles.map((role) => (
+        <li key={role.company} className="relative grid gap-3 pb-16 pl-7 last:pb-4 md:grid-cols-4 md:gap-0 md:pl-0">
+          <span aria-hidden="true" className={`absolute -left-[5px] top-2 size-3 rounded-full border-2 border-red md:left-[calc(25%-5px)] ${role.current ? "bg-red" : "bg-paper"}`} />
+          <div className="md:pr-8">
+            <p className="font-semibold tabular-nums">{role.period}</p>
+            <p className="text-muted">{role.place}</p>
+          </div>
+          <div className="md:col-span-3 md:pl-12">
+            <h3 className="display display-sm">{role.title}</h3>
+            <p className="serif mt-2 text-2xl text-red">
+              {role.href ? <a href={role.href} target="_blank" rel="noopener noreferrer" className="underline-draw">{role.company}</a> : role.company}
+            </p>
+            <ul className="mt-5 max-w-[66ch] space-y-3 text-lg leading-relaxed text-muted">
+              {role.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Education() {
+  return (
+    <div className="mt-24 grid gap-10 md:mt-36 md:grid-cols-12">
+      <div className="relative md:col-span-8">
+        <h3 className="font-semibold">Education</h3>
+        <p data-lines className="display display-lg mt-4">{education.degree}</p>
+        <p className="hand mt-4 -rotate-2 text-5xl md:absolute md:-bottom-12 md:right-0 md:mt-0">{education.honour}!</p>
+      </div>
+      <div className="space-y-2 text-lg md:col-span-3 md:col-start-10 md:self-end">
+        <p className="font-semibold">{education.school}</p>
+        <p className="tabular-nums text-muted">{education.period}</p>
+        <p className="leading-relaxed text-muted">{education.project}</p>
+      </div>
+    </div>
+  );
+}
+
+function Certificates() {
+  return (
+    <div className="mt-24 md:mt-40">
+      <h3 className="display display-sm">Certificates</h3>
+      <ul data-stagger className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {certificates.map((certificate) => (
+          <li key={certificate.title}>
+            <a href={certificate.href} target="_blank" rel="noopener noreferrer" className="group block">
+              <span className="block overflow-hidden border border-line">
+                <Image src={certificate.image} alt="" width={1000} height={760} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw" className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]" />
+              </span>
+              <span className="mt-4 block text-lg font-semibold leading-snug">{certificate.title}</span>
+              <span className="mt-1 block text-muted">{certificate.issuer}, {certificate.year}</span>
+              <span className="mt-2 inline-flex items-center gap-1 font-medium text-red"><span className="underline-draw">{certificate.verifiable ? "Verify on Coursera" : "View certificate"}</span><ArrowUpRight size={16} aria-hidden="true" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h3 className="display display-sm mt-20">Languages</h3>
+      <dl className="mt-6 flex flex-wrap gap-x-16 gap-y-5 text-lg">
+        {profile.languages.map((language) => (
+          <div key={language.name}><dt className="font-semibold">{language.name}</dt><dd className="text-muted">{language.level}</dd></div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 export function Experience() {
-    return (
-        <Section id="experience" className="py-24 border-t border-white/5">
-            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-16">
-                Experience
-            </h2>
-
-            <div className="relative space-y-6 before:absolute before:left-6 before:top-2 before:bottom-2 before:w-px before:bg-white/10">
-                {experiences.map((exp, idx) => (
-                    <div key={idx} className="flex gap-6 group">
-                        {/* Icon dot on the timeline */}
-                        <div className="shrink-0 mt-1">
-                            <div className="w-12 h-12 rounded-full overflow-hidden bg-white border border-white/20 flex items-center justify-center group-hover:border-blue-500/40 transition-colors">
-                                <Image
-                                    src={exp.logo}
-                                    alt={exp.company}
-                                    width={48}
-                                    height={48}
-                                    className="object-cover w-full h-full"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex-1 pb-10">
-                            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-blue-500/20 hover:bg-white/[0.07] transition-all">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                                    <div>
-                                        <h3 className="text-xl font-semibold text-white">{exp.role}</h3>
-                                        <div className="flex items-center gap-2 mt-0.5 flex-wrap">
-                                            <p className="text-blue-400 font-medium">@ {exp.company}</p>
-                                            <span className="text-gray-600 text-xs">•</span>
-                                            <p className="text-gray-400 text-xs">{exp.duration}</p>
-                                        </div>
-                                    </div>
-                                    <span className="text-xs text-gray-500 border border-white/10 px-3 py-1 rounded-full self-start sm:self-center bg-white/5">
-                                        {exp.type}
-                                    </span>
-                                </div>
-
-                                <p className="text-gray-400 text-sm leading-relaxed mb-5">
-                                    {exp.description}
-                                </p>
-
-                                <div className="flex flex-wrap gap-2">
-                                    {exp.tech.map((t, i) => (
-                                        <span key={i} className="px-3 py-1 text-xs bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-300">
-                                            {t}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </Section>
-    );
+  return (
+    <section id="experience" className="wrap py-24 md:py-40">
+      <h2 data-lines className="display display-lg md:ml-[25%] md:pl-12">Experience and <span className="serif">education</span></h2>
+      <Timeline />
+      <Education />
+      <Certificates />
+    </section>
+  );
 }

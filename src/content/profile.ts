@@ -1,0 +1,25 @@
+export const profile = {
+  name: "Ahmed Gado",
+  fullName: "Ahmed Nasureldeen Babiker Gado",
+  title: "Junior Software Developer",
+  stack: "Full stack: React, Node.js, Laravel",
+  location: "Cyberjaya, Malaysia",
+  availability: "Available immediately, on-site in Kuala Lumpur",
+  email: "gado21774@gmail.com",
+  phone: "+60 11-5678 6978",
+  whatsapp: "https://wa.me/601156786978",
+  linkedin: "https://www.linkedin.com/in/ahmed-jado-88a932365",
+  github: "https://github.com/Ahmeed-Gado",
+  site: "https://ahmed-gado-protfilo.vercel.app",
+  resume: { href: "/ahmed-gado-cv.pdf", filename: "Ahmed_Gado_CV.pdf" },
+  bio: [
+    "I'm a junior software developer with a Bachelor of IT in Internet of Things and six months of full-stack internship experience on ACENOVA, a production ERP platform. I built its CRM and HRM modules and connected HR attendance to a palm vein scanner.",
+    "I work across frontend, REST APIs and databases with React, Node.js, Laravel and PostgreSQL, and I write JavaScript, TypeScript, PHP, Python, Java and SQL.",
+    "I use Claude Code with a fixed routine: write the spec first, review every line, then test both the allowed and the denied cases before anything ships. The quality of the final code is mine to own.",
+  ],
+  languages: [
+    { name: "Arabic", level: "Native" },
+    { name: "English", level: "B2, upper-intermediate" },
+    { name: "Malay", level: "A2, basic" },
+  ],
+} as const;
