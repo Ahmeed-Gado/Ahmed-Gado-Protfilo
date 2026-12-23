@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated Firebase Data Connect SDK:
+    "src/dataconnect-generated/**",
   ]),
 ]);
 
