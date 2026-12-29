@@ -122,6 +122,19 @@ export const featuredProjects: Project[] = [
 
 export const moreProjects: Project[] = [
   {
+    slug: "asia-surface",
+    title: "Asia Surface & Coating",
+    kind: "Client website in Odoo",
+    summary: "An Odoo website for a thermal coating company that serves the oil and gas industry.",
+    details: [
+      "Built with Odoo Website during my internship at Ace Star Tech, starting from an Odoo template and customising it with injected code.",
+      "Covers the company's coating services, the industries it supports, a component gallery and a quote request.",
+    ],
+    stack: ["Odoo Website", "Custom code injection"],
+    links: [{ label: "Visit the website", href: "https://asti-my-proweld-2.odoo.com/" }],
+    image: { src: "/work/asia-surface.webp", alt: "Asia Surface website headline: Thermal Coating and Surface Restoration for Oilfield Components" },
+  },
+  {
     slug: "ace-star-tech",
     title: "Ace Star Tech website",
     kind: "Company website",

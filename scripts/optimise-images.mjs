@@ -10,6 +10,7 @@ const WORK = [
   ["rafeq", `${captures}/rafeq.png`],
   ["mada-erp", `${captures}/mada-erp.png`],
   ["ace-star-tech", `${captures}/acetechsi.png`],
+  ["asia-surface", `${captures}/asia-surface.png`],
   ["acestartech-academy", `${captures}/academy.png`],
   ["saham", `${captures}/saham.png`],
   ["smart-parking", `${captures}/parking.png`],

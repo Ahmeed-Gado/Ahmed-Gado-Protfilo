@@ -4,7 +4,7 @@ export const skillGroups = [
   { id: "backend", label: "Backend", skills: ["Node.js", "Express", "Laravel", "FastAPI", "REST APIs", "RBAC"] },
   { id: "database", label: "Database and cloud", skills: ["PostgreSQL", "Firebase", "Vercel", "Docker"] },
   { id: "ai", label: "AI", skills: ["Claude Code", "OpenAI API", "n8n", "Telegram bots"] },
-  { id: "tools", label: "Tools", skills: ["Git", "GitHub", "CI/CD", "Postman", "pytest", "Code review", "Security review"] },
+  { id: "tools", label: "Tools", skills: ["Odoo", "Excel", "Git", "GitHub", "CI/CD", "Postman", "pytest", "Code review", "Security review"] },
 ] as const;
 
 export type SkillGroupId = (typeof skillGroups)[number]["id"];
